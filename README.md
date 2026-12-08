@@ -1,5 +1,7 @@
 # 💕 Birthday Card
 
+I made this for a birthday, because I wanted the card itself to feel like a small moment, not just a picture with text on it. So I built it as one file you can open in a browser and send to someone.
+
 An animated, single-file birthday card for the web. Click the heart, watch it drop, roll across the ground leaving a glowing trail, and bloom into a heart-shaped tree of tiny floating hearts while sweet messages type out beside it.
 
 Built with vanilla HTML + JavaScript + the Canvas API. No frameworks, no build step — just open the file in a browser.
