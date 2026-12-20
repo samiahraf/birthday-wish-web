@@ -15,6 +15,14 @@ canvas{position:fixed;top:0;left:0;pointer-events:none}
   position:fixed;bottom:24%;left:50%;transform:translateX(-50%);
   text-align:center;z-index:10;cursor:pointer;transition:opacity .7s ease;
   font-family:'Dancing Script',cursive;
+  background:none;border:none;padding:12px 18px;
+}
+#initial:focus-visible{
+  outline:3px solid #ffb6c1;outline-offset:6px;border-radius:18px;
+}
+@media (prefers-reduced-motion: reduce){
+  #initial .heart{animation:none}
+  #initial,#message{transition:none}
 }
 #initial .heart{
   font-size:clamp(70px,9vw,110px);display:inline-block;
@@ -22,7 +30,7 @@ canvas{position:fixed;top:0;left:0;pointer-events:none}
   filter:drop-shadow(0 0 12px #ff69b4) drop-shadow(0 0 30px #ff1493) drop-shadow(0 0 55px #c71585);
 }
 #initial .label{
-  margin-top:6px;font-size:clamp(22px,2.6vw,32px);
+  display:block;margin-top:6px;font-size:clamp(22px,2.6vw,32px);
   color:#ffb6c1;letter-spacing:2px;line-height:1.75;
   text-shadow:0 0 10px #ff69b4,0 0 22px #ff1493;
 }
@@ -62,13 +70,13 @@ canvas{position:fixed;top:0;left:0;pointer-events:none}
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas>
-<canvas id="tree"></canvas>
-<div id="initial" onclick="startAnimation()">
-  <div class="heart">💕</div>
-  <div class="label">Click Me :)<br>Birthday Queen !</div>
-</div>
-<div id="message"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="tree" aria-hidden="true"></canvas>
+<button id="initial" type="button" onclick="startAnimation()" aria-label="Open the birthday card">
+  <span class="heart" aria-hidden="true">💕</span>
+  <span class="label">Click Me :)<br>Birthday Queen !</span>
+</button>
+<div id="message" role="status" aria-live="polite"></div>
 <script>
 /*
    a little birthday card, just for you <3
@@ -495,14 +503,31 @@ function startAnimation(){
 
   trailPts = [{ x: heart.x, y: heart.y }];
   trailAlpha = 1;
-  phase = 'drop';
   phaseStart = performance.now();
+  // if the visitor asked for less motion, skip the drop and roll:
+  // put the heart where the tree grows and let it settle from there
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    heart.x = rollToX; heart.y = groundY;
+    trailPts = [{ x: heart.x, y: heart.y }];
+    phase = 'settle';
+  } else {
+    phase = 'drop';
+  }
 }
 
 // types out the messages one character at a time, with a blinking cursor
 function startTypewriter(){
   const msg=document.getElementById('message');
   msg.style.opacity='1';
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    for(const line of LINES){
+      const sp=document.createElement('span');
+      sp.textContent=line;
+      msg.appendChild(sp);
+      msg.appendChild(document.createElement('br'));
+    }
+    return;
+  }
   let idx=0;
   function next(){
     if(idx>=LINES.length) return;
