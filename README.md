@@ -20,6 +20,8 @@ Once the tree and leaves are finished, they are baked to offscreen canvases. Aft
 
 On a phone the text moves to the bottom centre, the tree centres itself, and the number of particles adjusts to the screen area.
 
+The heart is a real button, so you do not need a mouse to open the card. Tab to it and press Enter or Space. Screen readers announce the messages as they appear. If your system asks for reduced motion, the heart stops pulsing and skips the drop and roll, and the messages show at once instead of typing.
+
 ## Use it
 
 Open `birthday.html` in any modern browser. That is all.
@@ -66,9 +68,15 @@ For the tree shape, the heart curve is sampled at 26 points in each direction an
 
 ```
 .
-├── birthday.html     # the whole thing
-└── README.md         # you're reading it
+├── birthday.html          # the whole thing
+├── tests/
+│   └── birthday.test.mjs  # checks the button, live region and reduced-motion paths
+└── README.md              # you're reading it
 ```
+
+## Tests
+
+`node --test tests/birthday.test.mjs` (Node 18+). The tests read `birthday.html`. They check the button and the polite live region, the reduced-motion paths, and that the inline script still parses.
 
 ## License
 
