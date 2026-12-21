@@ -15,8 +15,20 @@ test('decorative canvases and heart are hidden from assistive tech', () => {
   assert.match(html, /<span class="heart" aria-hidden="true">/);
 });
 
-test('typed messages are announced politely', () => {
-  assert.match(html, /<div id="message" role="status" aria-live="polite"><\/div>/);
+test('each finished line is announced once, not every character', () => {
+  // the visual typewriter is hidden from assistive tech; a separate
+  // visually-hidden live region gets each complete line exactly once
+  assert.match(html, /<div id="message" aria-hidden="true"><\/div>/);
+  assert.match(html, /<div id="announcer" class="sr-only" role="status" aria-live="polite"><\/div>/);
+  assert.match(html, /\.sr-only\{position:absolute;width:1px;height:1px;overflow:hidden/);
+  // announcer is set when a line finishes, never inside the typing tick
+  assert.match(html, /clearInterval\(iv\);\s*announcer\.textContent=txt;/);
+  assert.doesNotMatch(html, /sp\.textContent=txt\.substring\(0,ci\);[^}]*announcer/);
+  assert.equal((html.match(/announcer\.textContent/g) || []).length, 2);
+});
+
+test('reduced motion announces all lines at once', () => {
+  assert.match(html, /announcer\.textContent=LINES\.join\(' '\);/);
 });
 
 test('keyboard focus is visible on the heart button', () => {
