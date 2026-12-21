@@ -20,7 +20,9 @@ Once the tree and leaves are finished, they are baked to offscreen canvases. Aft
 
 On a phone the text moves to the bottom centre, the tree centres itself, and the number of particles adjusts to the screen area.
 
-The heart is a real button, so you do not need a mouse to open the card. Tab to it and press Enter or Space. Screen readers announce the messages as they appear. If your system asks for reduced motion, the heart stops pulsing and skips the drop and roll, and the messages show at once instead of typing.
+The heart is a real button, so you do not need a mouse to open the card. Tab to it and press Enter or Space.
+
+Screen readers get each message once, after its line has finished typing, not character by character. If your system asks for reduced motion, the heart stops pulsing and skips the drop and roll. The messages show at once instead of typing, and screen readers announce them together, once.
 
 ## Use it
 
