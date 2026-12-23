@@ -22,13 +22,13 @@ test('each finished line is announced once, not every character', () => {
   assert.match(html, /<div id="announcer" class="sr-only" role="status" aria-live="polite"><\/div>/);
   assert.match(html, /\.sr-only\{position:absolute;width:1px;height:1px;overflow:hidden/);
   // announcer is set when a line finishes, never inside the typing tick
-  assert.match(html, /clearInterval\(iv\);\s*announcer\.textContent=txt;/);
+  assert.match(html, /clearInterval\(iv\);\s*announce\(txt\);/);
   assert.doesNotMatch(html, /sp\.textContent=txt\.substring\(0,ci\);[^}]*announcer/);
-  assert.equal((html.match(/announcer\.textContent/g) || []).length, 2);
+  assert.equal((html.match(/announce\(/g) || []).length, 3);
 });
 
 test('reduced motion announces all lines at once', () => {
-  assert.match(html, /announcer\.textContent=LINES\.join\(' '\);/);
+  assert.match(html, /announce\(LINES\.join\(' '\)\);/);
 });
 
 test('keyboard focus is visible on the heart button', () => {
@@ -50,4 +50,10 @@ test('the inline script still parses', () => {
 test('messages and palette are unchanged', () => {
   assert.match(html, /"Happy Birthday 🎂"/);
   assert.match(html, /const COLORS=\['#ff69b4'/);
+});
+
+test('identical consecutive lines are announced again', () => {
+  // the live region is cleared first and the line is set a moment
+  // later, so setting the same text twice is still a change
+  assert.match(html, /function announce\(text\)\{\s*announcer\.textContent='';\s*setTimeout\(\(\)=>\{ announcer\.textContent=text; \},30\);/);
 });
