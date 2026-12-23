@@ -521,6 +521,12 @@ function startAnimation(){
 function startTypewriter(){
   const msg=document.getElementById('message');
   const announcer=document.getElementById('announcer');
+  // clear first, then set the line a moment later, so two identical
+  // lines in a row are announced again instead of looking unchanged
+  function announce(text){
+    announcer.textContent='';
+    setTimeout(()=>{ announcer.textContent=text; },30);
+  }
   msg.style.opacity='1';
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     for(const line of LINES){
@@ -529,7 +535,7 @@ function startTypewriter(){
       msg.appendChild(sp);
       msg.appendChild(document.createElement('br'));
     }
-    announcer.textContent=LINES.join(' ');
+    announce(LINES.join(' '));
     return;
   }
   let idx=0;
@@ -544,7 +550,7 @@ function startTypewriter(){
       if(ci<=txt.length){ sp.textContent=txt.substring(0,ci); ci++; }
       else{
         clearInterval(iv);
-        announcer.textContent=txt;
+        announce(txt);
         sp.style.borderRight='none';
         sp.style.animation='none';
         msg.appendChild(document.createElement('br'));

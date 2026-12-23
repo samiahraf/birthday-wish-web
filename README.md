@@ -22,7 +22,7 @@ On a phone the text moves to the bottom centre, the tree centres itself, and the
 
 The heart is a real button, so you do not need a mouse to open the card. Tab to it and press Enter or Space.
 
-Screen readers get each message once, after its line has finished typing, not character by character. If your system asks for reduced motion, the heart stops pulsing and skips the drop and roll. The messages show at once instead of typing, and screen readers announce them together, once.
+Screen readers hear each message once, after its line has finished typing, not character by character. The live region is cleared before each line is set, so even two identical lines in a row are announced again. If your system asks for reduced motion, the heart stops pulsing and skips the drop and roll. The messages show at once instead of typing, and are announced together, once.
 
 ## Use it
 
